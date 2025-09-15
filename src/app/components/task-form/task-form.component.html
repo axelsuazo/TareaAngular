@@ -1,0 +1,42 @@
+<div class="form-container">
+  <h2 class="form-title">Agregar Nueva Tarea</h2>
+  
+  <form (ngSubmit)="onSubmit()" class="task-form">
+    <div class="input-group">
+      <label for="taskTitle" class="input-label">Título de la tarea</label>
+      <input 
+        type="text" 
+        id="taskTitle"
+        [(ngModel)]="taskTitle"
+        (input)="onInputChange()"
+        placeholder="Ej: Completar proyecto Angular"
+        class="form-input"
+        name="taskTitle"
+        maxlength="50">
+      <span class="char-counter">{{ taskTitle.length }}/50</span>
+    </div>
+
+    <div class="input-group">
+      <label for="taskDescription" class="input-label">Descripción</label>
+      <textarea 
+        id="taskDescription"
+        [(ngModel)]="taskDescription"
+        (input)="onInputChange()"
+        placeholder="Describe los detalles de tu tarea..."
+        class="form-textarea"
+        name="taskDescription"
+        rows="3"
+        maxlength="200"></textarea>
+      <span class="char-counter">{{ taskDescription.length }}/200</span>
+    </div>
+
+    <button 
+      type="submit" 
+      class="submit-btn"
+      [disabled]="!isFormValid"
+      [class.disabled]="!isFormValid">
+      <span class="btn-icon">+</span>
+      Agregar Tarea
+    </button>
+  </form>
+</div>

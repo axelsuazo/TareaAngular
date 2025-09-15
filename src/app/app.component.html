@@ -1,0 +1,8 @@
+<app-header></app-header>
+
+<app-task-form (taskCreated)="addTask($event)"></app-task-form>
+
+<app-task-list 
+  [tasks]="tasks" 
+  (taskDeleted)="deleteTask($event)">
+</app-task-list>

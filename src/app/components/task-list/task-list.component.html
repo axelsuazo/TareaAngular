@@ -1,0 +1,60 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2 class="list-title">Mis Tareas</h2>
+    <div class="task-stats">
+      <span class="stat pending">Pendientes: {{ getPendingTasksCount() }}</span>
+      <span class="stat completed">Completadas: {{ getCompletedTasksCount() }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="tasks.length === 0" class="empty-state">
+    <div class="empty-icon">📝</div>
+    <h3>No hay tareas aún</h3>
+    <p>¡Agrega tu primera tarea usando el formulario de arriba!</p>
+  </div>
+
+  <div class="tasks-grid" *ngIf="tasks.length > 0">
+    <div 
+      *ngFor="let task of tasks" 
+      class="task-card"
+      [class.completed]="task.completed">
+      
+      <div class="task-header">
+        <div class="task-status">
+          <button 
+            (click)="toggleTask(task.id)"
+            class="toggle-btn"
+            [class.completed]="task.completed">
+            <span *ngIf="task.completed">✓</span>
+            <span *ngIf="!task.completed">○</span>
+          </button>
+        </div>
+        
+        <div class="task-content">
+          <h3 class="task-title" [class.strike-through]="task.completed">
+            {{ task.title }}
+          </h3>
+          <p class="task-description" [class.strike-through]="task.completed">
+            {{ task.description }}
+          </p>
+        </div>
+        
+        <div class="task-actions">
+          <button 
+            (click)="deleteTask(task.id)"
+            class="delete-btn"
+            title="Eliminar tarea">
+            🗑️
+          </button>
+        </div>
+      </div>
+      
+      <div class="task-footer">
+        <span class="task-date">Creada: {{ formatDate(task.createdAt) }}</span>
+        <span class="task-badge" [class.completed-badge]="task.completed">
+          {{ task.completed ? 'Completada' : 'Pendiente' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
